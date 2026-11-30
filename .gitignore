@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+dist/
+artifacts/
+.dotnet/
+tools/ffmpeg.exe
+*.user
+*.pdb
+*.log
+.env
+.env.*
+docs/SPEC.md
+docs/WORKLOG.md

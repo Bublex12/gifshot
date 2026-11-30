@@ -1,0 +1,92 @@
+<Window x:Class="GifShot.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wfi="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+        Title="GifShot" Width="580" Height="760" MinHeight="680" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="#F7F9F6" FontFamily="Segoe UI" FontSize="14" Closing="WindowClosing">
+  <Window.Resources>
+    <Geometry x:Key="VideoIcon">M16 12.9998L21.223 16.4818C21.2983 16.5319 21.3858 16.5606 21.4761 16.5649C21.5664 16.5693 21.6563 16.549 21.736 16.5063C21.8157 16.4636 21.8824 16.4001 21.9289 16.3225C21.9754 16.245 22 16.1562 22 16.0658V7.86978C22 7.7818 21.9768 7.69537 21.9328 7.61922C21.8887 7.54308 21.8253 7.4799 21.7491 7.43608C21.6728 7.39225 21.5863 7.36933 21.4983 7.36963C21.4103 7.36993 21.324 7.39344 21.248 7.43778L16 10.4998M4 6H14C15.1046 6 16 6.89543 16 8V16C16 17.1046 15.1046 18 14 18H4C2.89543 18 2 17.1046 2 16V8C2 6.89543 2.89543 6 4 6Z</Geometry>
+    <Geometry x:Key="CopyIcon">M4 16C2.9 16 2 15.1 2 14V4C2 2.9 2.9 2 4 2H14C15.1 2 16 2.9 16 4M10 8H20C21.1046 8 22 8.89543 22 10V20C22 21.1046 21.1046 22 20 22H10C8.89543 22 8 21.1046 8 20V10C8 8.89543 8.89543 8 10 8Z</Geometry>
+  </Window.Resources>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="30,24,30,20">
+      <Grid Margin="0,0,0,26">
+        <StackPanel Orientation="Horizontal">
+          <Border Background="#173D32" Width="36" Height="36" CornerRadius="10">
+            <Path Data="{StaticResource VideoIcon}" Width="23" Height="23" Stretch="Uniform" Stroke="#BCF1CD" StrokeThickness="1.7" StrokeLineJoin="Round"/>
+          </Border>
+          <TextBlock Text="gifshot" FontWeight="Bold" FontSize="23" Margin="10,0,0,0" VerticalAlignment="Center"/>
+          <TextBlock Text="." Foreground="#3D805D" FontSize="23" FontWeight="Bold" VerticalAlignment="Center"/>
+        </StackPanel>
+        <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#E4EEE4" CornerRadius="5" Padding="9,5">
+          <TextBlock Text="GIF · ЛОКАЛЬНО" FontSize="10" FontWeight="SemiBold" Foreground="#366044"/>
+        </Border>
+      </Grid>
+      <TextBlock Text="Запиши. Вставь. Готово." FontSize="28" FontWeight="SemiBold"/>
+      <TextBlock Text="Короткие записи экрана — сразу в GIF." Foreground="{StaticResource Muted}" Margin="0,6,0,20"/>
+
+      <Border Background="#172E2B" CornerRadius="12" Height="205" ClipToBounds="True">
+        <Grid>
+          <StackPanel x:Name="EmptyPreview" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border BorderBrush="#668177" BorderThickness="1" CornerRadius="6" Width="78" Height="58" Margin="0,0,0,14">
+              <Path Data="{StaticResource VideoIcon}" Width="34" Height="28" Stretch="Uniform" Stroke="#C5E7D0" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+            </Border>
+            <TextBlock Text="Твой следующий момент" Foreground="#EEF6EE" FontSize="16" HorizontalAlignment="Center"/>
+            <TextBlock Text="Выдели область. Остальное — автоматически." Foreground="#B2C6BA" FontSize="12" Margin="0,6,0,0" HorizontalAlignment="Center"/>
+          </StackPanel>
+          <wfi:WindowsFormsHost x:Name="PreviewHost" Visibility="Collapsed" Margin="8"/>
+          <Border VerticalAlignment="Top" HorizontalAlignment="Left" Background="#29443B" CornerRadius="4" Padding="7,3" Margin="12">
+            <TextBlock Text=".GIF" Foreground="#D2F1D7" FontSize="10" FontWeight="Bold"/>
+          </Border>
+        </Grid>
+      </Border>
+
+      <Grid Margin="0,13,0,12">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBlock x:Name="StatusText" Text="Готов к записи" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0" AutomationProperties.LiveSetting="Polite"/>
+        <Button x:Name="CopyButton" Grid.Column="1" Content="Копировать GIF" IsEnabled="False" Padding="10,7" FontSize="12" Click="CopyClick"/>
+      </Grid>
+      <ProgressBar x:Name="EncodingProgress" Height="3" IsIndeterminate="True" Visibility="Collapsed" Foreground="#528865" Margin="0,0,0,10"/>
+
+      <Button x:Name="CaptureButton" Background="#C4EEC9" Padding="14,14" Click="CaptureClick" AutomationProperties.Name="Выделить область и начать запись">
+        <StackPanel Orientation="Horizontal">
+          <Path Data="{StaticResource VideoIcon}" Width="21" Height="18" Stretch="Uniform" Stroke="#183E2D" StrokeThickness="1.7" Margin="0,0,10,0"/>
+          <TextBlock Text="Новая запись" FontWeight="SemiBold" FontSize="15"/>
+        </StackPanel>
+      </Button>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,20">
+        <Border Background="White" BorderBrush="#DAE2D9" BorderThickness="1" CornerRadius="4" Padding="8,3">
+          <TextBlock Text="Ctrl + Shift + G" FontSize="11" FontWeight="SemiBold"/>
+        </Border>
+        <TextBlock Text="  начать / остановить" Foreground="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center"/>
+      </StackPanel>
+
+      <Border BorderBrush="#DEE6DC" BorderThickness="0,1,0,0" Padding="0,16,0,0">
+        <Grid x:Name="SettingsPanel">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <StackPanel>
+            <Label Content="Плавность" Target="{Binding ElementName=FpsBox}" Padding="0,0,0,6" FontSize="12" Foreground="{StaticResource Muted}"/>
+            <ComboBox x:Name="FpsBox" Height="32" FontSize="13" VerticalContentAlignment="Center" SelectionChanged="SettingsChanged" AutomationProperties.Name="Частота кадров">
+              <ComboBoxItem Content="10 кадров/с" Tag="10"/><ComboBoxItem Content="15 кадров/с" Tag="15"/><ComboBoxItem Content="20 кадров/с" Tag="20"/>
+            </ComboBox>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <Label Content="Максимальная ширина" Target="{Binding ElementName=WidthBox}" Padding="0,0,0,6" FontSize="12" Foreground="{StaticResource Muted}"/>
+            <ComboBox x:Name="WidthBox" Height="32" FontSize="13" VerticalContentAlignment="Center" SelectionChanged="SettingsChanged" AutomationProperties.Name="Максимальная ширина GIF">
+              <ComboBoxItem Content="640 px · компактно" Tag="640"/><ComboBoxItem Content="960 px · баланс" Tag="960"/><ComboBoxItem Content="1280 px · чётче" Tag="1280"/><ComboBoxItem Content="1920 px · максимум" Tag="1920"/>
+            </ComboBox>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Margin="0,15,0,14">
+        <CheckBox x:Name="CursorBox" Content="Показывать курсор" FontSize="12" VerticalContentAlignment="Center" Checked="SettingsChanged" Unchecked="SettingsChanged"/>
+        <TextBlock Text="До 60 сек · без звука" FontSize="11" Foreground="{StaticResource Muted}" HorizontalAlignment="Right"/>
+      </Grid>
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Button Content="Открыть папку с GIF" HorizontalAlignment="Left" Padding="0,7" Background="Transparent" FontSize="12" Click="OpenFolderClick"/>
+        <Button Grid.Column="1" Content="Изменить папку" Padding="8,7" Background="Transparent" FontSize="12" Click="ChangeFolderClick"/>
+      </Grid>
+      <TextBlock x:Name="FolderText" FontSize="10" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+      <TextBlock x:Name="HotkeyWarning" Visibility="Collapsed" TextWrapping="Wrap" Foreground="#914524" FontSize="12" Margin="0,8,0,0"/>
+    </StackPanel>
+  </ScrollViewer>
+</Window>
